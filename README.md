@@ -28,10 +28,10 @@ Search for `todo` (the yellow highlighted placeholders) and `PLACEHOLDER` commen
 - [x] Publisher: Elad Deveny.
 - [x] Support and privacy email: littlesocialsstories@gmail.com.
 - [x] No postal address. Email provider: Google (Gmail). Retention: "only as long as needed", no fixed period.
-- [x] Effective date: December 3, 2026 (update it if publishing happens later or the text changes).
+- [ ] Effective date: set only after the production archive audit and privacy review (replace the "Not yet in effect" note).
 - [x] GitHub account: EladDeveny.
 - [ ] Optional: simplified app icon for the header. Save it as `assets/img/app-icon.png` and uncomment the `<img>` in each page's header.
-- [ ] Remove the "DRAFT FOR REVIEW" panel in `privacy.html`.
+- [ ] Remove the "DRAFT FOR REVIEW" panel in `privacy.html`, only after the production archive audit and privacy review.
 - [ ] Legal review of the privacy policy.
 - [ ] Confirm the App Store app statements against the signed production build (see the release checks below).
 - [ ] Confirm the offline answer by playing every story on an iPhone in Airplane Mode.
