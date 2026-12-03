@@ -1,0 +1,554 @@
+/* Little Social Stories: one stylesheet for every page. No external resources. */
+
+@font-face {
+  font-family: "Fredoka";
+  src: url("assets/fonts/Fredoka_600SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fredoka";
+  src: url("assets/fonts/Fredoka_700Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  /* From the app's "Sunny Meadow" palette (src/constants/theme.ts) and the logo's title brown. */
+  --bg: #fff9f0;
+  --surface: #ffffff;
+  --card: #fbf4ed;
+  --ink: #23304a;
+  --ink-soft: #4a5670;
+  --brand: #6e2a0c;
+  --link: #1b5f9e;
+  --line: #e8e2d6;
+  --orange: #f0661a;
+  --sun: #ffc23c;
+  --orange-100: #ffe6d5;
+  --sky-100: #d6eeff;
+  --leaf-100: #e2f5dc;
+  --sun-100: #fff3cc;
+  --berry-100: #ffe1ee;
+  --shadow: 0 8px 24px rgba(35, 48, 74, 0.1);
+  --radius: 28px;
+  --radius-sm: 20px;
+  --heading: "Fredoka", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--heading);
+  font-weight: 700;
+  color: var(--brand);
+  line-height: 1.2;
+  margin: 0 0 0.5em;
+}
+
+h1 {
+  font-size: clamp(2.1rem, 5.5vw, 3.4rem);
+}
+
+h2 {
+  font-size: clamp(1.6rem, 3.6vw, 2.2rem);
+}
+
+h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+@media (min-width: 640px) {
+  .wrap {
+    padding: 0 32px;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 10;
+  background: var(--surface);
+  padding: 10px 16px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Header */
+
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--brand);
+  font-family: var(--heading);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+/* The simplified app icon, once supplied: <img> inside .brand. */
+.brand img {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav a {
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 999px;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  background: var(--card);
+}
+
+.site-nav a[aria-current="page"] {
+  background: var(--orange-100);
+  color: var(--brand);
+}
+
+/* Sections */
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  display: block;
+  flex: 1 0 auto;
+}
+
+.section {
+  padding: 56px 0;
+}
+
+.section-intro {
+  max-width: 40rem;
+  color: var(--ink-soft);
+  margin-bottom: 28px;
+}
+
+/* Hero */
+
+.hero {
+  padding: 32px 0 48px;
+}
+
+.hero .wrap {
+  display: grid;
+  gap: 24px;
+  align-items: center;
+}
+
+.hero-logo {
+  justify-self: center;
+  width: min(100%, 440px);
+}
+
+.hero-text {
+  max-width: 34rem;
+}
+
+.lead {
+  font-size: 1.2rem;
+  color: var(--ink-soft);
+}
+
+@media (min-width: 860px) {
+  .hero {
+    padding: 48px 0 64px;
+  }
+
+  .hero .wrap {
+    grid-template-columns: 1.05fr 1fr;
+    gap: 48px;
+  }
+
+  .hero-logo {
+    order: 2;
+    width: min(100%, 480px);
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+}
+
+.chips li {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-weight: 600;
+  font-size: 0.98rem;
+}
+
+.chips li::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--chip, var(--sun));
+  vertical-align: 0.05em;
+}
+
+/* Theme cards */
+
+.band {
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 20px 24px 24px;
+}
+
+.card-body p {
+  margin-bottom: 0.75em;
+}
+
+.card .stories {
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+/* Learner features */
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.feature {
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  padding: 22px 24px;
+  border-top: 6px solid var(--accent, var(--sun));
+}
+
+.feature h3 {
+  margin-bottom: 0.35em;
+}
+
+.feature p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.friends {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 8px 0 32px;
+}
+
+.friends img {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: var(--sun-100);
+}
+
+/* Text pages (privacy, support) */
+
+.page-head {
+  padding: 40px 0 8px;
+}
+
+.prose {
+  max-width: 46rem;
+  padding-bottom: 56px;
+}
+
+.prose h2 {
+  margin-top: 1.8em;
+}
+
+.prose h3 {
+  margin-top: 1.4em;
+  color: var(--ink);
+}
+
+.prose ul {
+  padding-left: 1.25em;
+}
+
+.prose li {
+  margin-bottom: 0.4em;
+}
+
+.meta {
+  color: var(--ink-soft);
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 20px 24px;
+  margin: 24px 0;
+}
+
+.panel > :last-child {
+  margin-bottom: 0;
+}
+
+.panel.summary {
+  background: var(--leaf-100);
+  border-color: #c7e6bd;
+}
+
+.panel.note {
+  background: var(--sun-100);
+  border-color: #f2dc9a;
+}
+
+.toc ul {
+  columns: 2 15rem;
+  margin: 0;
+}
+
+.contact-card {
+  display: grid;
+  gap: 4px;
+}
+
+.contact-card .label {
+  font-weight: 600;
+}
+
+/* FAQ */
+
+.faq details {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  margin-bottom: 12px;
+}
+
+.faq summary {
+  cursor: pointer;
+  padding: 16px 52px 16px 20px;
+  font-family: var(--heading);
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--brand);
+  list-style: none;
+  position: relative;
+  border-radius: var(--radius-sm);
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "+";
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.faq details[open] summary::after {
+  content: "\2212";
+}
+
+.faq .answer {
+  padding: 0 20px 16px;
+}
+
+.faq .answer > :last-child {
+  margin-bottom: 0;
+}
+
+/* Placeholders that must be filled in before publishing. */
+mark.todo {
+  background: #ffe08a;
+  color: #3d2a00;
+  padding: 0 0.25em;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+/* Footer */
+
+.site-footer {
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  padding: 32px 0;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.site-footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 32px;
+}
+
+.site-footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
